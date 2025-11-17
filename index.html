@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoalSetter - Achieve More</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container" id="auth-section">
+        <div class="card auth-card">
+            <h2>GoalSetter</h2>
+            <p>Login or Sign up to start tracking.</p>
+            
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Enter username">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+            </div>
+            
+            <button class="btn-primary" onclick="handleLogin()">Login / Sign Up</button>
+            <p id="auth-message" class="error-msg"></p>
+        </div>
+    </div>
+
+    <div class="main-layout" id="dashboard-section" style="display: none;">
+        <header>
+            <h1>Welcome, <span id="user-display">User</span></h1>
+            <button class="btn-secondary" onclick="logout()">Logout</button>
+        </header>
+
+        <div class="goals-grid">
+            
+            <div class="goal-column">
+                <div class="column-header">
+                    <h3>Short Term Goals</h3>
+                    <span class="badge">Focus Now</span>
+                </div>
+                
+                <div class="input-wrapper">
+                    <input type="text" id="short-input" class="task-name-input" placeholder="Task Name...">
+                    
+                    <div class="timer-inputs">
+                        <input type="number" id="short-h" placeholder="Hrs" min="0">
+                        <span>:</span>
+                        <input type="number" id="short-m" placeholder="Min" min="0" max="59">
+                        <span>:</span>
+                        <input type="number" id="short-s" placeholder="Sec" min="0" max="59">
+                    </div>
+                    
+                    <button onclick="addShortTermTask()">+</button>
+                </div>
+                
+                <div id="short-term-list" class="task-list"></div>
+            </div>
+
+            <div class="goal-column">
+                <div class="column-header">
+                    <h3>Long Term Goals</h3>
+                    <span class="badge long-term">Future Vision</span>
+                </div>
+
+                <div class="input-wrapper">
+                    <input type="text" id="long-input" class="task-name-input" placeholder="Task Name...">
+                    
+                    <div class="timer-inputs">
+                        <input type="number" id="long-d" placeholder="Days" min="0">
+                        <span>:</span>
+                        <input type="number" id="long-h" placeholder="Hrs" min="0" max="23">
+                        <span>:</span>
+                        <input type="number" id="long-m" placeholder="Min" min="0" max="59">
+                    </div>
+
+                    <button onclick="addLongTermTask()">+</button>
+                </div>
+
+                <div id="long-term-list" class="task-list"></div>
+            </div>
+            
+        </div> </div> <script src="script.js"></script>
+</body>
+</html>
